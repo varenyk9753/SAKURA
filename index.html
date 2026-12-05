@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11130f" />
+    <title>SAKURA — суші & авторська кухня</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <header class="header">
+      <a class="brand" href="#" aria-label="SAKURA на головну">
+        <span class="brand-mark">櫻</span>
+        <span>SAKURA</span>
+      </a>
+      <nav class="nav" aria-label="Головна навігація">
+        <a href="#menu">Меню</a>
+        <a href="#story">Про нас</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+      <a class="header-action" href="#booking">Забронювати</a>
+      <button class="menu-button" type="button" aria-label="Відкрити меню" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Київ · вулиця Рейтарська, 14</p>
+          <h1>Мистецтво<br />свіжого смаку</h1>
+          <p class="hero-text">Суші, які народжуються в тиші кухні та залишаються в пам’яті. Чисті інгредієнти, точні жести та японська естетика.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#menu">Дивитись меню <span>↗</span></a>
+            <a class="text-link" href="#story">Наша філософія <span>→</span></a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-frame">
+            <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1400&q=88" alt="Авторські суші на тарілці" />
+          </div>
+          <div class="roundel">
+            <span>Fresh · Daily ·</span>
+            <strong>櫻</strong>
+          </div>
+          <div class="availability"><span></span> Відчинено до 23:00</div>
+        </div>
+      </section>
+
+      <section class="marquee" aria-label="Особливості ресторану">
+        <div class="marquee-track">
+          <span>Щодня свіжа риба</span><i>✦</i>
+          <span>Авторські сети</span><i>✦</i>
+          <span>Японська естетика</span><i>✦</i>
+          <span>Щодня свіжа риба</span><i>✦</i>
+          <span>Авторські сети</span><i>✦</i>
+          <span>Японська естетика</span><i>✦</i>
+        </div>
+      </section>
+
+      <section class="menu-section" id="menu">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Вибір шефа</p>
+            <h2>Підписні страви</h2>
+          </div>
+          <div class="menu-tabs" role="tablist" aria-label="Категорії меню">
+            <button class="active" type="button" data-category="all">Усе</button>
+            <button type="button" data-category="rolls">Роли</button>
+            <button type="button" data-category="sets">Сети</button>
+          </div>
+        </div>
+
+        <div class="dish-grid">
+          <article class="dish-card" data-category="rolls">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=900&q=85" alt="Рол Чорний Дракон" />
+              <span>Хіт</span>
+            </div>
+            <div class="dish-info">
+              <div>
+                <h3>Чорний Дракон</h3>
+                <p>Вугор, авокадо, унагі, кунжут</p>
+              </div>
+              <strong>485 ₴</strong>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="sets">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=900&q=85" alt="Сет Сакура" />
+            </div>
+            <div class="dish-info">
+              <div>
+                <h3>Сакура</h3>
+                <p>Філадельфія, кранч, сяке рол</p>
+              </div>
+              <strong>890 ₴</strong>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="rolls">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1563612116625-3012372fccce?auto=format&fit=crop&w=900&q=85" alt="Рол Лосось Нігрі" />
+              <span>Новинка</span>
+            </div>
+            <div class="dish-info">
+              <div>
+                <h3>Лосось нігрі</h3>
+                <p>Філе лосося, васабі-айолі</p>
+              </div>
+              <strong>320 ₴</strong>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="rolls">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1617196035154-1e7e6e28b0db?auto=format&fit=crop&w=900&q=85" alt="Рол Філадельфія класична" />
+            </div>
+            <div class="dish-info">
+              <div>
+                <h3>Філадельфія</h3>
+                <p>Лосось, вершковий сир, огірок</p>
+              </div>
+              <strong>390 ₴</strong>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="rolls">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1617196034183-421b4917c92d?auto=format&fit=crop&w=900&q=85" alt="Рол Кранч з креветкою" />
+              <span>Хіт</span>
+            </div>
+            <div class="dish-info">
+              <div>
+                <h3>Кранч креветка</h3>
+                <p>Креветка темпура, авокадо, спайсі</p>
+              </div>
+              <strong>420 ₴</strong>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="sets">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1643148636619-631d0a5bb0f7?auto=format&fit=crop&w=900&q=85" alt="Сет для двох" />
+            </div>
+            <div class="dish-info">
+              <div>
+                <h3>Романтик сет</h3>
+                <p>20 фірмових ролів та сет нігрі</p>
+              </div>
+              <strong>1 290 ₴</strong>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="sets">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1615361200141-f45040f367e0?auto=format&fit=crop&w=900&q=85" alt="Вегетаріанський сет" />
+              <span>Веган</span>
+            </div>
+            <div class="dish-info">
+              <div>
+                <h3>Зелений сад</h3>
+                <p>Авокадо, огірок, манго, тамако</p>
+              </div>
+              <strong>690 ₴</strong>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="rolls">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=900&q=85" alt="Рол Унагі Тамаго" />
+            </div>
+            <div class="dish-info">
+              <div>
+                <h3>Унагі тамаго</h3>
+                <p>Вугор, омлет, кабукі соус</p>
+              </div>
+              <strong>450 ₴</strong>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="sets">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=900&q=85" alt="Сет преміум" />
+              <span>Premium</span>
+            </div>
+            <div class="dish-info">
+              <div>
+                <h3>Окінава</h3>
+                <p>Лосось, тунець, унагі, креветка</p>
+              </div>
+              <strong>1 490 ₴</strong>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="story" id="story">
+        <div class="story-image">
+          <img src="https://images.unsplash.com/photo-1516214104703-d870798883c5?auto=format&fit=crop&w=1200&q=85" alt="Інтер'єр преміального ресторану" />
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow">Наша філософія</p>
+          <h2>Менше —<br />але краще.</h2>
+          <p>Ми не додаємо більше заради кількості. Кожна деталь — від температури рису до краплі соусу — має сенс. Тільки сезонні продукти та безкомпромісна техніка.</p>
+          <a class="text-link" href="#booking">Зателефонувати <span>→</span></a>
+        </div>
+      </section>
+
+      <section class="booking" id="booking">
+        <p class="eyebrow">Бронювання</p>
+        <h2>За столом вас чекає вечеря</h2>
+        <form class="booking-form">
+          <label>
+            <span>Ім’я</span>
+            <input type="text" name="name" placeholder="Ваше ім’я" required />
+          </label>
+          <label>
+            <span>Телефон</span>
+            <input type="tel" name="phone" placeholder="+380" required />
+          </label>
+          <label>
+            <span>Кількість гостей</span>
+            <select name="guests">
+              <option>2 гості</option>
+              <option>3 гості</option>
+              <option>4 гості</option>
+              <option>5+ гостей</option>
+            </select>
+          </label>
+          <button class="button button-primary" type="submit">Забронювати <span>↗</span></button>
+        </form>
+        <p class="form-status" role="status"></p>
+      </section>
+    </main>
+
+    <footer id="contacts">
+      <a class="brand footer-brand" href="#"><span class="brand-mark">櫻</span><span>SAKURA</span></a>
+      <p>вул. Рейтарська, 14<br />Щодня 12:00 — 23:00</p>
+      <div class="footer-links">
+        <a href="tel:+380990000000">+38 099 000 00 00</a>
+        <a href="#">Instagram</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
