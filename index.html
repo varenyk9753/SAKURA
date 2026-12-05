@@ -22,7 +22,12 @@
         <a href="#story">Про нас</a>
         <a href="#contacts">Контакти</a>
       </nav>
-      <a class="header-action" href="#booking">Забронювати</a>
+      <div class="header-actions">
+        <a class="header-action" href="#booking">Забронювати</a>
+        <button class="cart-button" type="button" aria-label="Відкрити кошик">
+          Кошик <span class="cart-count">0</span>
+        </button>
+      </div>
       <button class="menu-button" type="button" aria-label="Відкрити меню" aria-expanded="false">
         <span></span><span></span>
       </button>
@@ -75,129 +80,7 @@
           </div>
         </div>
 
-        <div class="dish-grid">
-          <article class="dish-card" data-category="rolls">
-            <div class="dish-image">
-              <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=900&q=85" alt="Рол Чорний Дракон" />
-              <span>Хіт</span>
-            </div>
-            <div class="dish-info">
-              <div>
-                <h3>Чорний Дракон</h3>
-                <p>Вугор, авокадо, унагі, кунжут</p>
-              </div>
-              <strong>485 ₴</strong>
-            </div>
-          </article>
-
-          <article class="dish-card" data-category="sets">
-            <div class="dish-image">
-              <img src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=900&q=85" alt="Сет Сакура" />
-            </div>
-            <div class="dish-info">
-              <div>
-                <h3>Сакура</h3>
-                <p>Філадельфія, кранч, сяке рол</p>
-              </div>
-              <strong>890 ₴</strong>
-            </div>
-          </article>
-
-          <article class="dish-card" data-category="rolls">
-            <div class="dish-image">
-              <img src="https://images.unsplash.com/photo-1563612116625-3012372fccce?auto=format&fit=crop&w=900&q=85" alt="Рол Лосось Нігрі" />
-              <span>Новинка</span>
-            </div>
-            <div class="dish-info">
-              <div>
-                <h3>Лосось нігрі</h3>
-                <p>Філе лосося, васабі-айолі</p>
-              </div>
-              <strong>320 ₴</strong>
-            </div>
-          </article>
-
-          <article class="dish-card" data-category="rolls">
-            <div class="dish-image">
-              <img src="https://images.unsplash.com/photo-1617196035154-1e7e6e28b0db?auto=format&fit=crop&w=900&q=85" alt="Рол Філадельфія класична" />
-            </div>
-            <div class="dish-info">
-              <div>
-                <h3>Філадельфія</h3>
-                <p>Лосось, вершковий сир, огірок</p>
-              </div>
-              <strong>390 ₴</strong>
-            </div>
-          </article>
-
-          <article class="dish-card" data-category="rolls">
-            <div class="dish-image">
-              <img src="https://images.unsplash.com/photo-1617196034183-421b4917c92d?auto=format&fit=crop&w=900&q=85" alt="Рол Кранч з креветкою" />
-              <span>Хіт</span>
-            </div>
-            <div class="dish-info">
-              <div>
-                <h3>Кранч креветка</h3>
-                <p>Креветка темпура, авокадо, спайсі</p>
-              </div>
-              <strong>420 ₴</strong>
-            </div>
-          </article>
-
-          <article class="dish-card" data-category="sets">
-            <div class="dish-image">
-              <img src="https://images.unsplash.com/photo-1643148636619-631d0a5bb0f7?auto=format&fit=crop&w=900&q=85" alt="Сет для двох" />
-            </div>
-            <div class="dish-info">
-              <div>
-                <h3>Романтик сет</h3>
-                <p>20 фірмових ролів та сет нігрі</p>
-              </div>
-              <strong>1 290 ₴</strong>
-            </div>
-          </article>
-
-          <article class="dish-card" data-category="sets">
-            <div class="dish-image">
-              <img src="https://images.unsplash.com/photo-1615361200141-f45040f367e0?auto=format&fit=crop&w=900&q=85" alt="Вегетаріанський сет" />
-              <span>Веган</span>
-            </div>
-            <div class="dish-info">
-              <div>
-                <h3>Зелений сад</h3>
-                <p>Авокадо, огірок, манго, тамако</p>
-              </div>
-              <strong>690 ₴</strong>
-            </div>
-          </article>
-
-          <article class="dish-card" data-category="rolls">
-            <div class="dish-image">
-              <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=900&q=85" alt="Рол Унагі Тамаго" />
-            </div>
-            <div class="dish-info">
-              <div>
-                <h3>Унагі тамаго</h3>
-                <p>Вугор, омлет, кабукі соус</p>
-              </div>
-              <strong>450 ₴</strong>
-            </div>
-          </article>
-
-          <article class="dish-card" data-category="sets">
-            <div class="dish-image">
-              <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=900&q=85" alt="Сет преміум" />
-              <span>Premium</span>
-            </div>
-            <div class="dish-info">
-              <div>
-                <h3>Окінава</h3>
-                <p>Лосось, тунець, унагі, креветка</p>
-              </div>
-              <strong>1 490 ₴</strong>
-            </div>
-          </article>
-        </div>
+        <div class="dish-grid" id="products-grid"></div>
       </section>
 
       <section class="story" id="story">
@@ -238,6 +121,19 @@
         <p class="form-status" role="status"></p>
       </section>
     </main>
+
+    <aside class="cart-drawer" aria-hidden="true">
+      <div class="cart-header">
+        <h2>Ваш кошик</h2>
+        <button class="cart-close" type="button" aria-label="Закрити кошик">×</button>
+      </div>
+      <div class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-total"><span>Разом</span><strong>0 ₴</strong></div>
+        <button class="button button-primary cart-checkout" type="button">Оформити замовлення</button>
+      </div>
+    </aside>
+    <div class="cart-overlay"></div>
 
     <footer id="contacts">
       <a class="brand footer-brand" href="#"><span class="brand-mark">櫻</span><span>SAKURA</span></a>

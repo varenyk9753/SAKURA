@@ -63,12 +63,36 @@ button, input, select { font: inherit; }
 .nav { display: flex; gap: 34px; font-size: 14px; }
 .nav a { opacity: .82; transition: opacity .2s; }
 .nav a:hover { opacity: 1; }
+.header-actions { justify-self: end; display: flex; align-items: center; gap: 8px; }
 .header-action {
-  justify-self: end;
   border: 1px solid rgba(255,255,255,.7);
   border-radius: 999px;
   padding: 12px 20px;
   font-size: 13px;
+}
+.cart-button {
+  height: 42px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  padding: 0 8px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+.cart-count {
+  min-width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: white;
+  font-size: 11px;
 }
 .menu-button { display: none; }
 
@@ -264,6 +288,23 @@ button, input, select { font: inherit; }
 .dish-info h3 { margin: 0 0 7px; font-family: "Unbounded", sans-serif; font-size: 16px; }
 .dish-info p { margin: 0; color: var(--muted); font-size: 12px; }
 .dish-info strong { font-family: "Unbounded", sans-serif; font-size: 14px; white-space: nowrap; }
+.dish-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+.add-to-cart {
+  min-height: 42px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: white;
+  padding: 0 16px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
 
 .story {
   min-height: 650px;
@@ -339,6 +380,90 @@ footer {
 }
 footer p { margin: 0; color: rgba(255,255,255,.55); line-height: 1.8; font-size: 12px; text-align: center; }
 .footer-links { justify-self: end; display: flex; flex-direction: column; gap: 8px; font-size: 12px; text-align: right; }
+
+.cart-drawer {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  right: 0;
+  width: min(430px, 92vw);
+  height: 100vh;
+  background: var(--paper);
+  transform: translateX(100%);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -20px 0 60px rgba(0,0,0,.12);
+}
+.cart-drawer.open { transform: translateX(0); }
+.cart-overlay {
+  position: fixed;
+  z-index: 49;
+  inset: 0;
+  background: rgba(21,23,19,.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s;
+}
+.cart-overlay.open { opacity: 1; visibility: visible; }
+.cart-header {
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+.cart-header h2 { font-size: 26px; }
+.cart-close {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+}
+.cart-items { flex: 1; overflow-y: auto; padding: 12px 28px; }
+.cart-empty { color: var(--muted); text-align: center; margin-top: 80px; }
+.cart-item {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cart-item img { height: 72px; object-fit: cover; border-radius: 8px; }
+.cart-item h3 { margin: 0 0 5px; font-size: 13px; }
+.cart-item p { margin: 0; color: var(--muted); font-size: 12px; }
+.cart-remove {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 18px;
+}
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  grid-column: 2;
+  margin-top: -8px;
+}
+.quantity button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.cart-footer { padding: 20px 28px 28px; border-top: 1px solid var(--line); }
+.cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.cart-total strong { font-family: "Unbounded", sans-serif; }
+.cart-checkout { width: 100%; }
 
 @media (max-width: 900px) {
   .header { height: 76px; grid-template-columns: 1fr auto; padding: 0 20px; }
