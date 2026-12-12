@@ -135,6 +135,34 @@
     </aside>
     <div class="cart-overlay"></div>
 
+    <dialog class="checkout-dialog" aria-labelledby="checkout-title">
+      <div class="checkout-header">
+        <h2 id="checkout-title">Оформлення замовлення</h2>
+        <button class="checkout-close" type="button" aria-label="Закрити">×</button>
+      </div>
+      <form class="checkout-form">
+        <div class="checkout-summary">
+          <h3>Ваше замовлення</h3>
+          <ul class="checkout-items"></ul>
+          <p class="checkout-total">Разом <strong></strong></p>
+        </div>
+        <label>
+          <span>Ім’я</span>
+          <input type="text" name="name" autocomplete="name" required />
+        </label>
+        <label>
+          <span>Телефон</span>
+          <input type="tel" name="phone" autocomplete="tel" pattern="[0-9+ ]{7,}" title="Введіть номер телефону" required />
+        </label>
+        <label>
+          <span>Адреса доставки</span>
+          <input type="text" name="address" autocomplete="street-address" required />
+        </label>
+        <p class="checkout-status" role="status" aria-live="polite"></p>
+        <button class="button button-primary checkout-submit" type="submit">Підтвердити замовлення</button>
+      </form>
+    </dialog>
+
     <footer id="contacts">
       <a class="brand footer-brand" href="#"><span class="brand-mark">櫻</span><span>SAKURA</span></a>
       <p>вул. Рейтарська, 14<br />Щодня 12:00 — 23:00</p>

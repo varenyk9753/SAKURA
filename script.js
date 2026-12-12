@@ -137,8 +137,10 @@ function renderCart() {
   const cartItems = document.querySelector(".cart-items");
   const cartCount = document.querySelector(".cart-count");
   const cartTotal = document.querySelector(".cart-total strong");
+  const checkoutButton = document.querySelector(".cart-checkout");
   const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   cartCount.textContent = totalCount;
+  checkoutButton.disabled = totalCount === 0;
 
   if (cart.length === 0) {
     cartItems.innerHTML = '<p class="cart-empty">Кошик порожній</p>';
@@ -188,6 +190,58 @@ function closeCart() {
 document.querySelector(".cart-button").addEventListener("click", openCart);
 document.querySelector(".cart-close").addEventListener("click", closeCart);
 cartOverlay.addEventListener("click", closeCart);
+
+const checkoutDialog = document.querySelector(".checkout-dialog");
+const checkoutForm = document.querySelector(".checkout-form");
+const checkoutItems = document.querySelector(".checkout-items");
+const checkoutTotal = document.querySelector(".checkout-total strong");
+const checkoutStatus = document.querySelector(".checkout-status");
+
+function openCheckout() {
+  if (cart.length === 0) return;
+
+  const formatter = new Intl.NumberFormat("uk-UA");
+  let total = 0;
+  checkoutItems.replaceChildren();
+
+  cart.forEach((cartItem) => {
+    const product = products.find((item) => item.id === cartItem.id);
+    if (!product) return;
+
+    const itemTotal = product.price * cartItem.quantity;
+    total += itemTotal;
+    const row = document.createElement("li");
+    const name = document.createElement("span");
+    const price = document.createElement("strong");
+    name.textContent = `${product.title} × ${cartItem.quantity}`;
+    price.textContent = `${formatter.format(itemTotal)} ₴`;
+    row.append(name, price);
+    checkoutItems.append(row);
+  });
+
+  checkoutTotal.textContent = `${formatter.format(total)} ₴`;
+  checkoutStatus.textContent = "";
+  checkoutDialog.showModal();
+}
+
+document.querySelector(".cart-checkout").addEventListener("click", openCheckout);
+document.querySelector(".checkout-close").addEventListener("click", () => checkoutDialog.close());
+checkoutDialog.addEventListener("click", (event) => {
+  if (event.target === checkoutDialog) checkoutDialog.close();
+});
+checkoutForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (cart.length === 0) {
+    checkoutDialog.close();
+    return;
+  }
+
+  checkoutStatus.textContent = "Демо-замовлення сформовано, але сайт поки не передає його ресторану.";
+  checkoutForm.reset();
+  cart = [];
+  saveCart();
+  renderCart();
+});
 
 window.addToCart = addToCart;
 window.changeQuantity = changeQuantity;
